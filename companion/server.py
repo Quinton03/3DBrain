@@ -199,13 +199,15 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/research":
             atlas = (query.get("atlas") or [""])[0]
             region = (query.get("region") or [""])[0]
-            return self._send_json(_research_lookup(atlas=atlas, region=region))
+            offset = _qint(query, "offset", 0)
+            limit = _qint(query, "limit", 12)
+            return self._send_json(_research_lookup(atlas=atlas, region=region, offset=offset, limit=limit))
         if path == "/api/research/coord":
             try:
                 xyz = [float((query.get(k) or ["nan"])[0]) for k in ("x", "y", "z")]
             except ValueError:
                 return self._send_json({"error": "x,y,z required"}, 400)
-            return self._send_json(_research_lookup(coord=xyz))
+            return self._send_json(_research_lookup(coord=xyz, offset=_qint(query, "offset", 0), limit=_qint(query, "limit", 12)))
         return self._send_json({"error": "unknown endpoint", "path": path}, 404)
 
     def _handle_api_post(self, path, query):
@@ -237,12 +239,19 @@ def _with_status(result: dict) -> dict:
 
 # --- research (lazy: coord2region imported only on demand) -------------------
 
-def _research_lookup(atlas: str = "", region: str = "", coord=None) -> dict:
+def _qint(query, name, default):
+    try:
+        return int((query.get(name) or [str(default)])[0])
+    except (ValueError, TypeError):
+        return default
+
+
+def _research_lookup(atlas: str = "", region: str = "", coord=None, offset: int = 0, limit: int = 12) -> dict:
     try:
         import research  # local module
     except Exception as e:  # pragma: no cover
         return {"available": False, "error": f"research backend unavailable: {e}"}
-    return research.lookup(ROOT, atlas=atlas, region=region, coord=coord)
+    return research.lookup(ROOT, atlas=atlas, region=region, coord=coord, offset=offset, limit=limit)
 
 
 # --- autosync background loop ------------------------------------------------

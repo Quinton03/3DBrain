@@ -40,6 +40,8 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
   border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; min-width: 120px;
 }
 .atlas-controls select:disabled { opacity: .5; }
+.atlas-controls input[type="range"] { width: 110px; accent-color: var(--accent); }
+.atlas-controls input[type="range"]:disabled { opacity: .5; }
 
 .sync { display: flex; align-items: center; gap: 8px; }
 .sync-pill {
@@ -163,6 +165,9 @@ hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
 .study a { color: var(--accent); text-decoration: none; }
 .study a:hover { text-decoration: underline; }
 .study .study-meta { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.loadmore { margin-top: 12px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 14px; cursor: pointer; font-size: 13px; }
+.loadmore:hover { border-color: var(--accent); }
+.loadmore:disabled { opacity: .6; cursor: default; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .tag { background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; font-size: 11px; }
 .spinner { color: var(--muted); }

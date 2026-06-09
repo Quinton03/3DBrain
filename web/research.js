@@ -1,84 +1,98 @@
-// Research panel: coord2region results (NeuroSynth/NeuroQuery) for a region.
+// Research panel: coord2region results (NeuroSynth/NeuroQuery) for a region,
+// loaded in pages — show the first batch immediately, then "Load more".
 
 import { el, getJSON } from "./api.js";
 
+const PAGE = 12;
 let reqToken = 0;
+let state = null; // { region, items, offset, total, hasMore, coord, regionName, cached }
 
 export async function showResearch(region) {
   const empty = el("researchEmpty");
   const panel = el("researchContent");
   if (!region) {
-    empty.hidden = false;
-    panel.hidden = true;
-    panel.innerHTML = "";
+    empty.hidden = false; panel.hidden = true; panel.innerHTML = ""; state = null;
     return;
   }
-  empty.hidden = true;
-  panel.hidden = false;
+  empty.hidden = true; panel.hidden = false;
   const token = ++reqToken;
-  panel.innerHTML = `<div class="spinner">Loading research for <b>${escape(region.name)}</b>…</div>`;
+  state = { region, items: [], offset: 0, total: 0, hasMore: false };
+  panel.innerHTML = `<h3>${esc(region.name)}</h3><div class="spinner">Loading research…</div>`;
+  fetchPage(token, 0);
+}
 
+async function fetchPage(token, offset) {
+  const panel = el("researchContent");
   try {
     const r = await getJSON(
-      `/api/research?atlas=${encodeURIComponent(region.atlas)}&region=${encodeURIComponent(region.region)}`
+      `/api/research?atlas=${enc(state.region.atlas)}&region=${enc(state.region.region)}&offset=${offset}&limit=${PAGE}`
     );
-    if (token !== reqToken) return; // a newer region was clicked
-    render(panel, r, region);
+    if (token !== reqToken) return;
+
+    if (r.status === "preparing") {
+      panel.innerHTML = `<h3>${esc(state.region.name)}</h3><div class="spinner">${esc(r.message || "Preparing…")}</div>`;
+      setTimeout(() => { if (token === reqToken) fetchPage(token, 0); }, 15000);
+      return;
+    }
+    if (!r || r.available === false) {
+      panel.innerHTML = `<h3>${esc(state.region.name)}</h3><div class="muted small">${esc((r && r.error) || "no data")}</div>`;
+      return;
+    }
+    const studies = r.studies || [];
+    state.items.push(...studies);
+    state.offset = offset + studies.length;
+    state.total = r.total ?? state.items.length;
+    state.hasMore = r.has_more ?? false;     // false against older servers (graceful)
+    state.coord = r.coord;
+    state.regionName = r.region_name || state.region.name;
+    state.cached = r.cached;
+    render();
   } catch (e) {
     if (token !== reqToken) return;
-    panel.innerHTML = `<div class="muted">Research unavailable: ${escape(e.message)}</div>`;
+    panel.innerHTML = `<h3>${esc(state.region.name)}</h3><div class="muted small">Research unavailable: ${esc(e.message)}</div>`;
   }
 }
 
-function render(panel, r, region) {
-  if (r && r.status === "preparing") {
-    panel.innerHTML = `<h3>${escape(region.name)}</h3>
-      <div class="spinner">${escape(r.message || "Preparing research database…")}</div>`;
-    const token = reqToken;
-    setTimeout(() => { if (token === reqToken) showResearch(region); }, 15000);
-    return;
-  }
-  if (!r || r.available === false) {
-    const hint = r && r.error ? r.error : "no data";
-    panel.innerHTML = `<h3>${escape(region.name)}</h3>
-      <div class="muted small">${escape(hint)}</div>`;
-    return;
-  }
-  const coord = r.coord ? r.coord.map((v) => (+v).toFixed(0)).join(", ") : "—";
-  const studies = r.studies || [];
-  const labels = r.labels || {};
+function render() {
+  const panel = el("researchContent");
+  const coord = state.coord ? state.coord.map((v) => (+v).toFixed(0)).join(", ") : "—";
+  let html = `<h3>${esc(state.regionName)}</h3>`;
+  html += `<div class="muted small">MNI ${coord}${state.cached ? " · cached" : ""}</div>`;
 
-  let html = `<h3>${escape(r.region_name || region.name)}</h3>`;
-  html += `<div class="muted small">MNI ${coord}${r.cached ? " · cached" : ""}</div>`;
-
-  const labelKeys = Object.keys(labels);
-  if (labelKeys.length) {
-    html += `<div class="tags">` +
-      labelKeys.map((k) => `<span class="tag">${escape(k)}: ${escape(String(labels[k]))}</span>`).join("") +
-      `</div>`;
-  }
-
-  if (!studies.length) {
-    html += `<div class="muted small">No associated studies found within ${r.radius_mm || ""}mm.</div>`;
+  if (!state.items.length) {
+    html += `<div class="muted small">No associated studies found.</div>`;
   } else {
-    const total = r.total ?? studies.length;
-    const cap = total > studies.length ? ` (showing top ${studies.length})` : "";
-    html += `<h4>${total} related stud${total === 1 ? "y" : "ies"}${cap}</h4>`;
-    html += studies.map(studyHtml).join("");
+    const capped = !state.hasMore && state.total > state.items.length;
+    const suffix = capped ? ` · showing ${state.items.length}` : "";
+    html += `<h4>${state.total} related stud${state.total === 1 ? "y" : "ies"}${suffix}</h4>`;
+    html += `<div id="studyList">${state.items.map(studyHtml).join("")}</div>`;
+    if (state.hasMore) {
+      const remaining = Math.max(0, Math.min(state.total, 200) - state.items.length);
+      html += `<button id="loadMore" class="loadmore">Load ${Math.min(PAGE, remaining) || PAGE} more${remaining ? ` (${remaining} left)` : ""}</button>`;
+    }
   }
   panel.innerHTML = html;
+
+  const lm = el("loadMore");
+  if (lm) {
+    lm.addEventListener("click", () => {
+      const token = reqToken;
+      lm.disabled = true;
+      lm.textContent = "Loading…";
+      fetchPage(token, state.offset);
+    });
+  }
 }
 
 function studyHtml(s) {
-  const title = escape(s.title || "(untitled)");
-  const link = s.url
-    ? `<a href="${escape(s.url)}" target="_blank" rel="noopener">${title}</a>`
-    : title;
-  const meta = [s.authors, s.year, s.source].filter(Boolean).map(escape).join(" · ");
+  const title = esc(s.title || "(untitled)");
+  const link = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${title}</a>` : title;
+  const meta = [s.source, s.pmid ? "PMID " + s.pmid : null].filter(Boolean).map(esc).join(" · ");
   return `<div class="study">${link}<div class="study-meta">${meta}</div></div>`;
 }
 
-function escape(s) {
+function enc(s) { return encodeURIComponent(s); }
+function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }

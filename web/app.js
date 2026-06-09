@@ -3,7 +3,7 @@
 import { el, getJSON } from "./api.js";
 import { initSync } from "./sync.js";
 import { initNotes, reloadNotes, setRegion } from "./notes.js";
-import { initViewer, loadAtlas, setSurface, getAtlasId, isSubcortexAtlas, listRegions, selectRegionByKey, getLegend } from "./viewer.js";
+import { initViewer, loadAtlas, setSurface, getAtlasId, isSubcortexAtlas, listRegions, selectRegionByKey, getLegend, setHemisphereGap, setHemisphereView, getCurrentGap } from "./viewer.js";
 import { showResearch } from "./research.js";
 
 const App = { config: null, selectedRegion: null };
@@ -145,9 +145,24 @@ async function setupViewer(cfg) {
     clearSelection();
     await loadAtlasAndSync(subtypeSel.value);
   });
-  surfaceSel.addEventListener("change", () => setSurface(surfaceSel.value));
+  surfaceSel.addEventListener("change", async () => {
+    await setSurface(surfaceSel.value);
+    el("splitRange").value = getCurrentGap();
+  });
 
-  await loadAtlas(subtypeSel.value);
+  // Hemisphere view + split controls.
+  const hemiSel = el("hemiSelect"), splitRange = el("splitRange");
+  hemiSel.disabled = false;
+  splitRange.disabled = false;
+  hemiSel.addEventListener("change", () => setHemisphereView(hemiSel.value));
+  let splitRaf = false;
+  splitRange.addEventListener("input", () => {
+    if (splitRaf) return;
+    splitRaf = true;
+    requestAnimationFrame(() => { splitRaf = false; setHemisphereGap(splitRange.value); });
+  });
+
+  await loadAtlasAndSync(subtypeSel.value);
 }
 
 function onRegionPicked(region) {
@@ -169,6 +184,7 @@ async function loadAtlasAndSync(id) {
   await loadAtlas(id);
   // Surface (inflated/pial/white) only applies to cortical atlases.
   el("surfaceSelect").disabled = isSubcortexAtlas();
+  el("splitRange").value = getCurrentGap();  // reflect the auto/default separation
   renderLegend();
 }
 

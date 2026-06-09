@@ -23,7 +23,7 @@ from typing import Optional
 
 SEARCH_RADIUS_MM = 8.0
 SOURCES = ["neurosynth", "neuroquery"]
-MAX_STUDIES = 60  # cap the list shown per region (busy coordinates return hundreds)
+STORE_MAX = 200  # cap stored per region (busy coordinates match hundreds); paged to the UI
 
 # Background dataset state.
 _state = "idle"          # idle | loading | ready | error
@@ -153,14 +153,34 @@ def _query(coord):
         })
     # Stable order: titled studies first, then alphabetical.
     studies.sort(key=lambda x: (x["title"].startswith("Study "), x["title"].lower()))
-    return studies[:MAX_STUDIES], len(raw)
+    return studies[:STORE_MAX], len(raw)
 
 
 # --- public entry -----------------------------------------------------------
 
-def lookup(root: Path, atlas: str = "", region: str = "", coord: Optional[list] = None) -> dict:
+def _page(full: dict, offset: int, limit: int, cached: bool) -> dict:
+    """Return one page of a stored full result (supports incremental loading)."""
+    all_studies = full.get("studies", [])
+    return {
+        "available": True,
+        "atlas": full.get("atlas", ""), "region": full.get("region", ""),
+        "region_name": full.get("region_name"), "coord": full.get("coord"),
+        "radius_mm": full.get("radius_mm", SEARCH_RADIUS_MM),
+        "studies": all_studies[offset:offset + limit],
+        "offset": offset, "limit": limit,
+        "stored": len(all_studies),
+        "total": full.get("total", len(all_studies)),
+        "has_more": offset + limit < len(all_studies),
+        "generated": full.get("generated"),
+        "cached": cached,
+    }
+
+
+def lookup(root: Path, atlas: str = "", region: str = "", coord: Optional[list] = None,
+           offset: int = 0, limit: int = 12) -> dict:
     root = Path(root)
     region_name = region
+    offset = max(0, int(offset)); limit = max(1, int(limit))
 
     if coord is None:
         coord, region_name = _region_centroid(root, atlas, region)
@@ -170,9 +190,8 @@ def lookup(root: Path, atlas: str = "", region: str = "", coord: Optional[list] 
 
     key = _cache_key(atlas, region, coord)
     cache = _load_json(_cache_path(root))
-    if key and key in cache:
-        out = dict(cache[key]); out["cached"] = True
-        return out
+    if key and key in cache and isinstance(cache[key].get("studies"), list):
+        return _page(cache[key], offset, limit, cached=True)
 
     if not _coord2region_available():
         return {"available": False, "region_name": region_name, "coord": coord,
@@ -180,7 +199,6 @@ def lookup(root: Path, atlas: str = "", region: str = "", coord: Optional[list] 
 
     with _lock:
         state, err = _state, _err
-
     if state == "error":
         return {"available": False, "region_name": region_name, "coord": coord,
                 "error": f"research database failed to prepare: {err}"}
@@ -195,13 +213,12 @@ def lookup(root: Path, atlas: str = "", region: str = "", coord: Optional[list] 
         return {"available": False, "region_name": region_name, "coord": coord,
                 "error": f"coord2region query failed: {e}"}
 
-    out = {
-        "available": True, "atlas": atlas, "region": region, "region_name": region_name,
-        "coord": coord, "radius_mm": SEARCH_RADIUS_MM, "studies": studies,
-        "total": total, "shown": len(studies),
-        "generated": _now_ms(), "cached": False,
+    full = {
+        "atlas": atlas, "region": region, "region_name": region_name,
+        "coord": coord, "radius_mm": SEARCH_RADIUS_MM,
+        "studies": studies, "total": total, "generated": _now_ms(),
     }
     if key:
-        cache[key] = {k: v for k, v in out.items() if k != "cached"}
+        cache[key] = full
         _save_cache(root, cache)
-    return out
+    return _page(full, offset, limit, cached=False)

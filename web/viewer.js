@@ -30,6 +30,15 @@ const projCache = { key: null, lh: null, rh: null };
 const baseRgba = { lh: null, rh: null };
 let selHemi = null;
 
+// Hemisphere separation (mm pulled apart along x) + which hemis are shown.
+// fsaverage inflated hemispheres are each centered at the origin (they overlap),
+// so we separate them by default; pial/white/subcortex are already positioned.
+const DEFAULT_INFLATED_GAP = 50;
+let currentGap = 0;   // target gap
+let appliedGap = 0;   // gap currently applied to the loaded meshes
+let gapUserSet = false; // once the user moves the slider, stop auto-defaulting
+const visibleHemis = new Set(["lh", "rh"]);
+
 export async function initViewer({ onPick, onHover } = {}) {
   onPickCb = onPick || (() => {});
   onHoverCb = onHover || (() => {});
@@ -56,6 +65,48 @@ async function ensureMeshes(meshKey, specs) {
   });
   loadedMeshKey = meshKey;
   projCache.key = null;
+  // Fresh meshes load ungapped + visible; reapply the current split/visibility.
+  appliedGap = 0;
+  for (const h of ["lh", "rh"]) { const m = meshFor(h); if (m) m.visible = visibleHemis.has(h); }
+  if (currentGap) _applyGap(currentGap);
+}
+
+function _applyGap(g) {
+  const delta = g - appliedGap;
+  if (!delta) return;
+  for (const h of ["lh", "rh"]) {
+    const m = meshFor(h);
+    if (!m || !m.pts) continue;
+    const sign = h === "lh" ? -1 : 1;
+    const pts = m.pts;
+    for (let i = 0; i < pts.length; i += 3) pts[i] += sign * delta;
+    if (typeof m.updateMesh === "function") m.updateMesh(nv.gl);
+  }
+  appliedGap = g;
+  projCache.key = null;
+  nv.drawScene();
+}
+
+// Pull the hemispheres apart by `mm` (each moves along its side of the x-axis).
+export function setHemisphereGap(mm) {
+  gapUserSet = true;
+  currentGap = +mm || 0;
+  _applyGap(currentGap);
+}
+
+export function getCurrentGap() { return currentGap; }
+
+function defaultGapFor(subcortical, surface) {
+  return (!subcortical && surface === "inflated") ? DEFAULT_INFLATED_GAP : 0;
+}
+
+// Show 'both' | 'lh' | 'rh'.
+export function setHemisphereView(mode) {
+  visibleHemis.clear();
+  if (mode === "lh" || mode === "rh") visibleHemis.add(mode);
+  else { visibleHemis.add("lh"); visibleHemis.add("rh"); }
+  for (const h of ["lh", "rh"]) { const m = meshFor(h); if (m) m.visible = visibleHemis.has(h); }
+  nv.drawScene();
 }
 
 export async function loadAtlas(atlasId) {
@@ -64,6 +115,7 @@ export async function loadAtlas(atlasId) {
   currentAtlasId = atlasId;
   isSubcortical = idx.kind === "subcortical";
   activeHemis = Object.keys(idx.vertexCounts || { lh: 0, rh: 0 });
+  if (!gapUserSet) currentGap = defaultGapFor(isSubcortical, currentSurface);
 
   let meshKey, specs;
   if (isSubcortical) {
@@ -86,6 +138,7 @@ export async function loadAtlas(atlasId) {
 export async function setSurface(surface) {
   currentSurface = surface;
   if (isSubcortical) return; // surface choice only applies to cortical atlases
+  if (!gapUserSet) currentGap = defaultGapFor(false, surface);
   await ensureMeshes(`cortex:${surface}`, ["lh", "rh"].map((h) => ({ hemi: h, url: `${SURF}/${h}.${surface}.gii.gz` })));
   activeHemis.forEach(colorHemi);
 }
@@ -212,6 +265,7 @@ function pickAtPixel(px, py, Wover, Hover) {
   const R2 = HIT_RADIUS * HIT_RADIUS;
   let hit = { hemi: null, vi: -1, depth: Infinity };
   for (const h of activeHemis) {
+    if (!visibleHemis.has(h)) continue; // don't pick a hidden hemisphere
     const s = projCache[h];
     if (!s) continue;
     const n = s.length / 3;
