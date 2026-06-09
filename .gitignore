@@ -1,0 +1,24 @@
+# Python venv + bytecode
+.venv/
+__pycache__/
+*.pyc
+
+# Atlas/surface build scratch (raw downloads, caches). Processed web assets in
+# data/ ARE committed so the second computer doesn't re-download gigabytes.
+data/_raw/
+data/_cache/
+
+# coord2region / nilearn / nimare download caches if they land in-repo
+nilearn_data/
+nimare_data/
+
+# Temp files from atomic writes
+*.tmp
+*.json.tmp
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editor / agent tooling
+.claude/

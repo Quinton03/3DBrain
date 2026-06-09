@@ -1,0 +1,17 @@
+# 3D Brain companion dependencies.
+# REQUIRES Python >= 3.10 (coord2region). The companion server itself is pure
+# stdlib; these are for build_data.py (atlas/surface prep) and research.py
+# (coord2region). Installed into ../.venv by run.command.
+
+# --- research (region -> literature) ---
+coord2region            # MNI coord -> atlas labels + NeuroSynth/NeuroQuery studies
+
+# --- atlas + surface data preparation (build_data.py) ---
+nilearn                 # fetch fsaverage surfaces, Schaefer/Yeo/Destrieux/Harvard-Oxford atlases
+nibabel                 # read FreeSurfer .annot / GIfTI / NIfTI
+numpy
+scipy
+pandas                  # Schaefer MNI centroid CSVs
+scikit-image            # marching cubes -> subcortical meshes (Phase 3)
+mne                     # fetch Glasser HCP-MMP1 fsaverage annotation (Phase 2)
+requests                # downloads not covered by the above fetchers

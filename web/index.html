@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Brain Atlas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">🧠</span>
+      <span>3D Brain Atlas</span>
+    </div>
+
+    <div class="atlas-controls" id="atlasControls">
+      <label>Atlas
+        <select id="atlasSelect" disabled><option>loading…</option></select>
+      </label>
+      <label>Subtype
+        <select id="subtypeSelect" disabled><option>—</option></select>
+      </label>
+      <label>Surface
+        <select id="surfaceSelect" disabled>
+          <option value="inflated">inflated</option>
+          <option value="pial">pial</option>
+          <option value="white">white</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="sync" id="syncWidget">
+      <span class="sync-pill" id="syncPill" title="git sync status">⏳ checking…</span>
+      <button id="btnPull" title="Pull notes from GitHub">Pull</button>
+      <button id="btnPush" title="Push notes to GitHub">Push</button>
+      <button id="btnSyncNow" title="Pull + push now">Sync now</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="viewer">
+      <div id="niivue-wrap">
+        <canvas id="gl"></canvas>
+        <div id="viewer-placeholder">
+          <h2>3D brain viewer</h2>
+          <p>The decomposable brain renders here. Click any region to identify it,
+             read its research, and attach notes.</p>
+          <p class="muted">(Viewer is wired up in Phase 1.)</p>
+        </div>
+      </div>
+      <div id="hoverLabel" class="hover-label" hidden></div>
+      <div id="legend" class="legend" hidden>
+        <div class="legend-head" id="legendHead">
+          <span id="legendTitle">Legend</span>
+          <button id="legendToggle" title="collapse / expand">▾</button>
+        </div>
+        <div class="legend-body" id="legendBody"></div>
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <nav class="tabs">
+        <button class="tab active" data-tab="region">Region</button>
+        <button class="tab" data-tab="notes">Notes</button>
+        <button class="tab" data-tab="research">Research</button>
+      </nav>
+
+      <div class="tab-panel active" id="panel-region">
+        <div class="region-search">
+          <input id="regionSearch" type="text" placeholder="Search regions in this atlas…" autocomplete="off" />
+          <div id="regionSearchResults" class="search-results" hidden></div>
+        </div>
+        <div class="empty" id="regionEmpty">No region selected — click the brain or search above.</div>
+        <div id="regionInfo" hidden>
+          <h3 id="regionName">—</h3>
+          <dl class="kv">
+            <dt>Atlas</dt><dd id="regionAtlas">—</dd>
+            <dt>Region id</dt><dd id="regionId">—</dd>
+            <dt>MNI centroid</dt><dd id="regionCoord">—</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-notes">
+        <div class="notes-toolbar">
+          <button id="exportNotes" title="Download all notes as Markdown">Export notes</button>
+        </div>
+        <section class="notes-block">
+          <h4 id="regionNotesHeading">Region notes</h4>
+          <div id="regionNotesEmpty" class="muted small">Select a region to add notes to it.</div>
+          <div id="regionNotesList" class="note-list"></div>
+          <div id="regionNotesAdd" class="note-add" hidden>
+            <textarea id="regionNoteInput" rows="2" placeholder="Add a note for this region…"></textarea>
+            <button id="regionNoteSave">Add note</button>
+          </div>
+        </section>
+        <hr />
+        <section class="notes-block">
+          <h4>General notes (whole map)</h4>
+          <div id="globalNotesList" class="note-list"></div>
+          <div class="note-add">
+            <textarea id="globalNoteInput" rows="2" placeholder="Add a general note…"></textarea>
+            <button id="globalNoteSave">Add note</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="panel-research">
+        <div class="empty" id="researchEmpty">Select a region to pull related research.</div>
+        <div id="researchContent" hidden></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
