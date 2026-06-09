@@ -3,7 +3,7 @@
 import { el, getJSON } from "./api.js";
 import { initSync } from "./sync.js";
 import { initNotes, reloadNotes, setRegion } from "./notes.js";
-import { initViewer, loadAtlas, setSurface, getAtlasId, isSubcortexAtlas, listRegions, selectRegionByKey, getLegend, setHemisphereGap, setHemisphereView, getCurrentGap } from "./viewer.js";
+import { initViewer, loadAtlas, setSurface, getAtlasId, isSubcortexAtlas, listRegions, selectRegionByKey, getLegend, setHemisphereGap, setHemisphereView, getCurrentGap, setOutlineOpacity, getOutlineOpacity, deselectRegion, presetSurface } from "./viewer.js";
 import { showResearch } from "./research.js";
 
 const App = { config: null, selectedRegion: null };
@@ -26,6 +26,20 @@ async function init() {
   setupSearch();
   setupExport();
   setupLegend();
+
+  // Escape clears the current selection (and closes the search dropdown).
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const res = el("regionSearchResults");
+    if (res) res.hidden = true;
+    if (App.selectedRegion) { deselectRegion(); clearSelection(); }
+  });
+}
+
+// ---- UI preferences (persisted across sessions) ----
+
+function loadPrefs() {
+  try { return JSON.parse(localStorage.getItem("brainPrefs")) || {}; } catch { return {}; }
 }
 
 function setupSearch() {
@@ -132,37 +146,76 @@ async function setupViewer(cfg) {
   };
 
   atlasSel.innerHTML = families.map((f) => `<option value="${f}">${f}</option>`).join("");
-  fillSubtypes(families[0]);
   atlasSel.disabled = false;
   surfaceSel.disabled = false;
+  const hemiSel = el("hemiSelect"), splitRange = el("splitRange"), outlineRange = el("outlineRange");
+  hemiSel.disabled = false;
+  splitRange.disabled = false;
+  outlineRange.disabled = false;
+  outlineRange.value = Math.round(getOutlineOpacity() * 100);
+
+  // Restore last session's choices (atlas, surface, hemis, sliders).
+  const prefs = loadPrefs();
+  const hasOption = (sel, v) => [...sel.options].some((o) => o.value === v);
+  if (prefs.family && byFamily[prefs.family]) atlasSel.value = prefs.family;
+  fillSubtypes(atlasSel.value);
+  if (prefs.subtype && hasOption(subtypeSel, prefs.subtype)) subtypeSel.value = prefs.subtype;
+  if (prefs.surface && hasOption(surfaceSel, prefs.surface)) { surfaceSel.value = prefs.surface; presetSurface(prefs.surface); }
+  if (prefs.hemi && hasOption(hemiSel, prefs.hemi)) { hemiSel.value = prefs.hemi; setHemisphereView(prefs.hemi); }
+  if (Number.isFinite(+prefs.split) && prefs.split != null) { splitRange.value = +prefs.split; setHemisphereGap(+prefs.split); }
+  if (Number.isFinite(+prefs.outline) && prefs.outline != null) { outlineRange.value = +prefs.outline; setOutlineOpacity(+prefs.outline / 100); }
+  const savePrefs = () => {
+    try {
+      localStorage.setItem("brainPrefs", JSON.stringify({
+        family: atlasSel.value, subtype: subtypeSel.value, surface: surfaceSel.value,
+        hemi: hemiSel.value, split: +splitRange.value, outline: +outlineRange.value,
+      }));
+    } catch { /* private mode etc. — persistence is best-effort */ }
+  };
 
   atlasSel.addEventListener("change", async () => {
     fillSubtypes(atlasSel.value);
     clearSelection();
+    savePrefs();
     await loadAtlasAndSync(subtypeSel.value);
   });
   subtypeSel.addEventListener("change", async () => {
     clearSelection();
+    savePrefs();
     await loadAtlasAndSync(subtypeSel.value);
   });
   surfaceSel.addEventListener("change", async () => {
-    await setSurface(surfaceSel.value);
-    el("splitRange").value = getCurrentGap();
+    savePrefs();
+    await withAtlasLoading(() => setSurface(surfaceSel.value));
+    splitRange.value = getCurrentGap();
   });
 
   // Hemisphere view + split controls.
-  const hemiSel = el("hemiSelect"), splitRange = el("splitRange");
-  hemiSel.disabled = false;
-  splitRange.disabled = false;
-  hemiSel.addEventListener("change", () => setHemisphereView(hemiSel.value));
+  hemiSel.addEventListener("change", () => { setHemisphereView(hemiSel.value); savePrefs(); });
   let splitRaf = false;
   splitRange.addEventListener("input", () => {
     if (splitRaf) return;
     splitRaf = true;
-    requestAnimationFrame(() => { splitRaf = false; setHemisphereGap(splitRange.value); });
+    requestAnimationFrame(() => { splitRaf = false; setHemisphereGap(splitRange.value); savePrefs(); });
+  });
+
+  // Parcel outline opacity.
+  let outlineRaf = false;
+  outlineRange.addEventListener("input", () => {
+    if (outlineRaf) return;
+    outlineRaf = true;
+    requestAnimationFrame(() => { outlineRaf = false; setOutlineOpacity(outlineRange.value / 100); savePrefs(); });
   });
 
   await loadAtlasAndSync(subtypeSel.value);
+}
+
+// Show the small "Loading atlas…" pill while meshes/labels download.
+async function withAtlasLoading(fn) {
+  const ind = el("atlasLoading");
+  if (ind) ind.hidden = false;
+  try { return await fn(); }
+  finally { if (ind) ind.hidden = true; }
 }
 
 function onRegionPicked(region) {
@@ -173,15 +226,22 @@ function onRegionPicked(region) {
 
 function onHover(region, cssX, cssY) {
   const lbl = el("hoverLabel");
-  if (!region) { lbl.hidden = true; return; }
+  if (!region) { lbl.hidden = true; highlightLegend(App.selectedRegion?.color || null); return; }
   lbl.hidden = false;
   lbl.textContent = region.name;
-  lbl.style.left = cssX + "px";
-  lbl.style.top = cssY + "px";
+  // Keep the label inside the viewer: flip to the other side of the cursor
+  // when it would overflow an edge.
+  const host = lbl.parentElement, m = 12;
+  let x = cssX + m, y = cssY + m;
+  if (x + lbl.offsetWidth > host.clientWidth - 6) x = cssX - lbl.offsetWidth - m;
+  if (y + lbl.offsetHeight > host.clientHeight - 6) y = cssY - lbl.offsetHeight - m;
+  lbl.style.left = Math.max(4, x) + "px";
+  lbl.style.top = Math.max(4, y) + "px";
+  highlightLegend(region.color);
 }
 
 async function loadAtlasAndSync(id) {
-  await loadAtlas(id);
+  await withAtlasLoading(() => loadAtlas(id));
   // Surface (inflated/pial/white) only applies to cortical atlases.
   el("surfaceSelect").disabled = isSubcortexAtlas();
   el("splitRange").value = getCurrentGap();  // reflect the auto/default separation
@@ -202,8 +262,25 @@ function renderLegend() {
   // Long legends (e.g. Glasser 360) start collapsed.
   box.classList.toggle("collapsed", legend.length > 40);
   body.innerHTML = legend.map((e) =>
-    `<div class="legend-row"><span class="legend-swatch" style="background:rgb(${e.color[0]},${e.color[1]},${e.color[2]})"></span><span title="${esc(e.label)}">${esc(e.label)}</span></div>`
+    `<div class="legend-row" data-color="${e.color.slice(0, 3).join(",")}"><span class="legend-swatch" style="background:rgb(${e.color[0]},${e.color[1]},${e.color[2]})"></span><span title="${esc(e.label)}">${esc(e.label)}</span></div>`
   ).join("");
+}
+
+// Highlight the legend entry for a parcel. Parcel colors are small per-parcel
+// variations on their legend group's color (e.g. Schaefer networks), so match
+// the NEAREST legend color rather than requiring an exact value.
+function highlightLegend(color) {
+  const body = el("legendBody");
+  if (!body) return;
+  body.querySelectorAll(".legend-row.hl").forEach((r) => r.classList.remove("hl"));
+  if (!color) return;
+  let best = null, bestD = 4000; // ignore matches further than ~enough for parcel jitter
+  body.querySelectorAll(".legend-row[data-color]").forEach((row) => {
+    const [r, g, b] = row.dataset.color.split(",").map(Number);
+    const d = (r - color[0]) ** 2 + (g - color[1]) ** 2 + (b - color[2]) ** 2;
+    if (d < bestD) { bestD = d; best = row; }
+  });
+  if (best) { best.classList.add("hl"); best.scrollIntoView({ block: "nearest" }); }
 }
 
 function clearSelection() {
@@ -213,6 +290,7 @@ function clearSelection() {
 
 export function selectRegion(region) {
   App.selectedRegion = region;
+  highlightLegend(region ? region.color : null);
   if (!region) {
     setRegion(null, null);
     el("regionEmpty").hidden = false;

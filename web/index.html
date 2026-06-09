@@ -37,6 +37,9 @@
       <label>Split
         <input type="range" id="splitRange" min="0" max="60" step="2" value="0" disabled title="pull hemispheres apart to reach medial parcels" />
       </label>
+      <label>Outlines
+        <input type="range" id="outlineRange" min="0" max="100" step="5" value="50" disabled title="parcel boundary outline opacity" />
+      </label>
     </div>
 
     <div class="sync" id="syncWidget">
@@ -59,6 +62,7 @@
         </div>
       </div>
       <div id="hoverLabel" class="hover-label" hidden></div>
+      <div id="atlasLoading" class="viewer-loading" hidden>Loading atlas…</div>
       <div id="legend" class="legend" hidden>
         <div class="legend-head" id="legendHead">
           <span id="legendTitle">Legend</span>
