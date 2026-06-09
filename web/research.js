@@ -87,7 +87,7 @@ function render() {
 function studyHtml(s) {
   const title = esc(s.title || "(untitled)");
   const link = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${title}</a>` : title;
-  const meta = [s.source, s.pmid ? "PMID " + s.pmid : null].filter(Boolean).map(esc).join(" · ");
+  const meta = [s.year, s.source, s.pmid ? "PMID " + s.pmid : null].filter(Boolean).map(esc).join(" · ");
   return `<div class="study">${link}<div class="study-meta">${meta}</div></div>`;
 }
 

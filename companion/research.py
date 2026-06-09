@@ -1,33 +1,31 @@
-"""coord2region adapter: region -> related research, with an on-disk cache.
+"""Region -> related research (NeuroSynth + NeuroQuery), fast.
 
-Kept behind a thin adapter so the rest of the app never imports coord2region
-directly (it needs Python >= 3.10 and is only in the companion's venv). Degrades
-gracefully: if coord2region or atlas data isn't present, lookups return
-``{"available": False, ...}`` instead of raising.
+For "which studies report a coordinate near here?" we only need each study's
+*coordinates* and *title*. Constructing full NiMARE ``Dataset`` objects for that
+takes minutes per launch (and loads TF-IDF features we never use), so instead we
+read the raw NeuroSynth/NeuroQuery coordinate + metadata tables once into a
+scipy KD-tree: it loads in ~1s and answers a query in ~1ms. The tables are the
+same ones coord2region / NiMARE download.
 
-The NeuroSynth/NeuroQuery database is large and is downloaded the first time it's
-needed. To avoid hanging the HTTP request for minutes, that preparation runs in a
-background thread; while it runs, lookups return ``status: "preparing"`` and the
-front-end retries. Per-region results are cached in data/research_cache.json
-(committed, so the cache syncs across computers via git just like notes).
+Per-region results are cached in data/research_cache.json (committed, so the
+cache syncs across computers via git like notes). Results are paged to the UI.
 """
 
 from __future__ import annotations
 
+import glob
 import json
-import pickle
 import threading
 import time
 from pathlib import Path
 from typing import Optional
 
 SEARCH_RADIUS_MM = 8.0
-SOURCES = ["neurosynth", "neuroquery"]
-STORE_MAX = 200  # cap stored per region (busy coordinates match hundreds); paged to the UI
+STORE_MAX = 200  # cap stored per region; the UI pages through these
 
-# Background dataset state.
-_state = "idle"          # idle | loading | ready | error
-_dataset = None
+# Background index state.
+_state = "idle"   # idle | loading | ready | error
+_index = None     # {"tree": cKDTree, "ids": np.int64[N], "titles": {pmid: {...}}}
 _err: Optional[str] = None
 _lock = threading.Lock()
 
@@ -84,14 +82,71 @@ def _cache_key(atlas: str, region: str, coord) -> str:
     return ""
 
 
-# --- coord2region dataset preparation (background) --------------------------
+# --- index build ------------------------------------------------------------
 
-def _coord2region_available() -> bool:
+def _backend_available() -> bool:
     try:
-        import coord2region  # noqa: F401
+        import numpy, pandas, scipy.spatial  # noqa: F401
         return True
     except Exception:
         return False
+
+
+def _ensure_raw(ddir: str) -> None:
+    """Ensure the NeuroSynth + NeuroQuery tables exist; download if missing."""
+    have_ns = glob.glob(f"{ddir}/neurosynth/*coordinates*.tsv.gz")
+    have_nq = glob.glob(f"{ddir}/neuroquery/*coordinates*.tsv.gz")
+    if have_ns and have_nq:
+        return
+    from nimare.extract import fetch_neurosynth, fetch_neuroquery
+    if not have_ns:
+        fetch_neurosynth(data_dir=ddir, version="7", overwrite=False, source="abstract", vocab="terms")
+    if not have_nq:
+        fetch_neuroquery(data_dir=ddir, version="1", overwrite=False,
+                         source="combined", vocab="neuroquery6308", type="tfidf")
+
+
+def _build_index(ddir: str) -> dict:
+    import numpy as np
+    import pandas as pd
+    from scipy.spatial import cKDTree
+
+    _ensure_raw(ddir)
+    coords, ids = [], []
+    for src in ("neurosynth", "neuroquery"):
+        cf = glob.glob(f"{ddir}/{src}/*coordinates*.tsv.gz")
+        if not cf:
+            continue
+        df = pd.read_csv(cf[0], sep="\t", usecols=["id", "x", "y", "z"])
+        coords.append(df[["x", "y", "z"]].to_numpy("float32"))
+        ids.append(df["id"].to_numpy("int64"))
+    if not coords:
+        raise RuntimeError("no coordinate tables found")
+    coords = np.vstack(coords)
+    ids = np.concatenate(ids)
+
+    titles: dict[int, dict] = {}
+    for src in ("neurosynth", "neuroquery"):
+        mf = glob.glob(f"{ddir}/{src}/*metadata*.tsv.gz")
+        if not mf:
+            continue
+        m = pd.read_csv(mf[0], sep="\t")
+        has_year = "year" in m.columns
+        years = m["year"] if has_year else [None] * len(m)
+        for pmid, title, yr in zip(m["id"], m["title"], years):
+            pmid = int(pmid)
+            if pmid in titles:  # prefer the first (NeuroSynth has richer metadata)
+                continue
+            year = None
+            if has_year and yr == yr:  # not NaN
+                try:
+                    year = int(yr)
+                except (ValueError, TypeError):
+                    year = None
+            titles[pmid] = {"title": title if isinstance(title, str) else None,
+                            "year": year, "source": src}
+
+    return {"tree": cKDTree(coords), "ids": ids, "titles": titles}
 
 
 def _start_prepare(root: Path) -> None:
@@ -102,64 +157,44 @@ def _start_prepare(root: Path) -> None:
         _state = "loading"
 
     def work():
-        global _dataset, _state, _err
+        global _index, _state, _err
         try:
-            import coord2region as c2r
-            ddir = _cache_data_dir(root)
-            pkl = Path(ddir) / "datasets.pkl"
-            ds = None
-            # Reloading the built NiMARE datasets from a pickle is far faster than
-            # re-constructing them from the raw tables on every launch.
-            if pkl.exists():
-                try:
-                    with open(pkl, "rb") as f:
-                        ds = pickle.load(f)
-                except Exception:
-                    ds = None
-            if ds is None:
-                # fetch_datasets loads each source (downloading once if needed);
-                # get_studies_for_coordinate dedups matched results per query.
-                # (prepare_datasets' full cross-source merge is ~15 min — avoided.)
-                ds = c2r.fetch_datasets(data_dir=ddir, sources=SOURCES)
-                if not ds:
-                    raise RuntimeError("no datasets fetched")
-                try:
-                    with open(pkl, "wb") as f:
-                        pickle.dump(ds, f)
-                except Exception:
-                    pass
+            idx = _build_index(_cache_data_dir(root))
             with _lock:
-                _dataset, _state = ds, "ready"
+                _index, _state = idx, "ready"
         except Exception as e:  # pragma: no cover
             with _lock:
                 _err, _state = str(e), "error"
 
-    threading.Thread(target=work, daemon=True, name="c2r-prepare").start()
+    threading.Thread(target=work, daemon=True, name="research-index").start()
 
 
-def _query(coord):
-    """Return (studies[:MAX_STUDIES], total_count) near an MNI coordinate."""
-    import coord2region as c2r
-    raw = c2r.get_studies_for_coordinate(_dataset, coord, radius=SEARCH_RADIUS_MM) or []
+def _query(coord) -> tuple:
+    """(studies[:STORE_MAX], total) reporting a coordinate within SEARCH_RADIUS_MM."""
+    import numpy as np
+    tree, ids, titles = _index["tree"], _index["ids"], _index["titles"]
+    rows = tree.query_ball_point(list(coord), r=SEARCH_RADIUS_MM)
+    if not rows:
+        return [], 0
     studies = []
-    for s in raw:
-        sid = str(s.get("id", ""))
-        pmid = sid.split("-")[0] if sid else ""
+    for pmid in np.unique(ids[rows]).tolist():
+        info = titles.get(pmid, {})
+        title = info.get("title")
+        if not isinstance(title, str) or not title.strip():
+            title = f"Study {pmid}"
         studies.append({
-            "title": s.get("title") or (f"Study {sid}" if sid else "(untitled)"),
-            "pmid": pmid or None,
-            "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid.isdigit() else None,
-            "source": s.get("source"),
+            "title": title, "pmid": str(pmid),
+            "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+            "source": info.get("source"), "year": info.get("year"),
         })
-    # Stable order: titled studies first, then alphabetical.
-    studies.sort(key=lambda x: (x["title"].startswith("Study "), x["title"].lower()))
-    return studies[:STORE_MAX], len(raw)
+    total = len(studies)
+    studies.sort(key=lambda s: (s["title"].startswith("Study "), s["title"].lower()))
+    return studies[:STORE_MAX], total
 
 
-# --- public entry -----------------------------------------------------------
+# --- paging + public entry --------------------------------------------------
 
 def _page(full: dict, offset: int, limit: int, cached: bool) -> dict:
-    """Return one page of a stored full result (supports incremental loading)."""
     all_studies = full.get("studies", [])
     return {
         "available": True,
@@ -193,25 +228,34 @@ def lookup(root: Path, atlas: str = "", region: str = "", coord: Optional[list] 
     if key and key in cache and isinstance(cache[key].get("studies"), list):
         return _page(cache[key], offset, limit, cached=True)
 
-    if not _coord2region_available():
+    if not _backend_available():
         return {"available": False, "region_name": region_name, "coord": coord,
-                "error": "coord2region not installed (run the companion's run.command to set up the venv)"}
+                "error": "research backend not installed (run the companion's run.command to set up the venv)"}
 
     with _lock:
         state, err = _state, _err
-    if state == "error":
-        return {"available": False, "region_name": region_name, "coord": coord,
-                "error": f"research database failed to prepare: {err}"}
     if state != "ready":
         _start_prepare(root)
+        # The index usually builds in ~1s (tables already downloaded); wait briefly
+        # so the first lookup returns results immediately instead of "preparing".
+        for _ in range(30):
+            time.sleep(0.1)
+            with _lock:
+                state, err = _state, _err
+            if state in ("ready", "error"):
+                break
+    if state == "error":
+        return {"available": False, "region_name": region_name, "coord": coord,
+                "error": f"research index failed to build: {err}"}
+    if state != "ready":
         return {"available": False, "status": "preparing", "region_name": region_name, "coord": coord,
-                "message": "Loading the research database (NeuroSynth/NeuroQuery) — up to a couple of minutes the first time this session. This panel fills in automatically…"}
+                "message": "Preparing the research index — a few seconds (longer if downloading the database for the first time). This panel fills in automatically…"}
 
     try:
         studies, total = _query(coord)
     except Exception as e:
         return {"available": False, "region_name": region_name, "coord": coord,
-                "error": f"coord2region query failed: {e}"}
+                "error": f"research query failed: {e}"}
 
     full = {
         "atlas": atlas, "region": region, "region_name": region_name,

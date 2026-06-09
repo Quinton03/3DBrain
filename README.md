@@ -94,9 +94,10 @@ never commits half-finished code changes.
   each clickable.
 - **Search:** the box in the Region tab finds any region in the current atlas by name.
 - **Research:** the Research tab pulls related NeuroSynth/NeuroQuery studies for the
-  selected region. **The first lookup downloads the meta-analytic database (~hundreds of
-  MB) and shows "Building the research database… retrying" for a few minutes** — after
-  that, lookups are instant and cached (the cache syncs across computers too).
+  selected region, shown in pages ("Load more"). The database is downloaded once
+  (~hundreds of MB, the first time ever), then loaded into a fast coordinate index
+  (~1 second per launch); queries are instant and results are cached (the cache syncs
+  across computers too).
 - **Notes:** add per-region and whole-map notes; **Export notes** downloads them as Markdown.
 
 ## Project layout
