@@ -23178,5 +23178,1420 @@
     ],
     "total": 738,
     "generated": 1781030357850
+  },
+  "schaefer400x17/rh/17Networks_RH_SalVentAttnA_ParMed_4": {
+    "atlas": "schaefer400x17",
+    "region": "rh/17Networks_RH_SalVentAttnA_ParMed_4",
+    "region_name": "RH SalVentAttnA ParMed 4",
+    "coord": [
+      11.0,
+      -32.0,
+      50.0
+    ],
+    "radius_mm": 8.0,
+    "studies": [
+      {
+        "title": "15q11.2 CNV affects cognitive, structural and functional correlates of dyslexia and dyscalculia",
+        "pmid": "28440815",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28440815/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "A compact and realistic cerebral cortical layout derived from prewhitened resting-state fMRI time series: Cherniak's adjacency rule, size law, and metamodule grouping upheld",
+        "pmid": "22973198",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22973198/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "A default mode of brain function.",
+        "pmid": "11209064",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11209064/",
+        "source": "neurosynth",
+        "year": 2001
+      },
+      {
+        "title": "A frontotemporoparietal network common to initiating and responding to joint attention bids.",
+        "pmid": "25534111",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25534111/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "A functional investigation of RAN letters, digits, and objects: How similar are they?",
+        "pmid": "25172183",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25172183/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "A human brain atlas derived via n-cut parcellation of resting-state and task-based fMRI data",
+        "pmid": "26523655",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26523655/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "A method for using blocked and event-related fMRI data to study \"resting state\" functional connectivity.",
+        "pmid": "17239622",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17239622/",
+        "source": "neurosynth",
+        "year": 2007
+      },
+      {
+        "title": "A rapid fMRI task battery for mapping of visual, motor, cognitive, and emotional  function.",
+        "pmid": "16488627",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16488627/",
+        "source": "neurosynth",
+        "year": 2006
+      },
+      {
+        "title": "A reliability study on brain activation during active and passive arm movements supported by an MRI-compatible robot.",
+        "pmid": "24718725",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24718725/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "A resting-state fMRI study in borderline personality disorder combining amplitude of low frequency fluctuation, regional homogeneity and seed based functional connectivity.",
+        "pmid": "28478359",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28478359/",
+        "source": "neurosynth",
+        "year": 2017
+      },
+      {
+        "title": "Aberrant neural signatures of decision-making: Pathological gamblers display cortico-striatal hypersensitivity to extreme gambles.",
+        "pmid": "26780575",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26780575/",
+        "source": "neurosynth",
+        "year": 2016
+      },
+      {
+        "title": "Abnormal activity patterns in premotor cortex during sequence learning in autistic patients.",
+        "pmid": "15336514",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15336514/",
+        "source": "neurosynth",
+        "year": 2004
+      },
+      {
+        "title": "Abnormal baseline brain activity in low-grade hepatic encephalopathy: a resting-state fMRI study.",
+        "pmid": "22541365",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22541365/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Abnormal brain activity in prefrontal brain regions in abstinent marijuana users",
+        "pmid": "15528091",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15528091/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Abnormal functional connectivity of hippocampus during episodic memory retrieval  processing network in amnestic mild cognitive impairment.",
+        "pmid": "19028382",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19028382/",
+        "source": "neurosynth",
+        "year": 2009
+      },
+      {
+        "title": "Abnormal Regional Brain Function in Parkinson\u2019s Disease: Truth or Fiction?",
+        "pmid": "18992824",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18992824/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Abnormal ventral tegmental area-anterior cingulate cortex connectivity in Parkinson's disease with depression.",
+        "pmid": "29530489",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29530489/",
+        "source": "neurosynth",
+        "year": 2018
+      },
+      {
+        "title": "Activation of the posterior cingulate by semantic priming: a co-registered ERP/fMRI study.",
+        "pmid": "18061152",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18061152/",
+        "source": "neurosynth",
+        "year": 2008
+      },
+      {
+        "title": "Acute prefrontal cortex TMS in healthy volunteers: Effects on brain11C-\u03b1Mtrp trapping",
+        "pmid": "17188517",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17188517/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Adaptive modulation of adult brain gray and white matter to high altitude: structural MRI studies.",
+        "pmid": "23874692",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23874692/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Adolescent-specific patterns of behavior and neural activity during social reinforcement learning.",
+        "pmid": "24550063",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24550063/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "Age effects on the neural correlates of episodic retrieval: increased cortical recruitment with matched performance.",
+        "pmid": "17204820",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17204820/",
+        "source": "neurosynth",
+        "year": 2007
+      },
+      {
+        "title": "Age related changes in striatal resting state functional connectivity in autism.",
+        "pmid": "24348363",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24348363/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Age-dependent changes in the neural correlates of force modulation: an fMRI study.",
+        "pmid": "17566608",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17566608/",
+        "source": "neurosynth",
+        "year": 2008
+      },
+      {
+        "title": "Age-related differences in BOLD modulation to cognitive control costs in a multitasking paradigm: Global switch, local switch, and compatibility-switch costs.",
+        "pmid": "29414492",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29414492/",
+        "source": "neurosynth",
+        "year": 2018
+      },
+      {
+        "title": "Age-Related Differences in Functional Connectivity During Cognitive Emotion Regulation",
+        "pmid": "25209373",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25209373/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Alpha band functional connectivity correlates with the performance of brain\u2013machine interfaces to decode real and imagined movements",
+        "pmid": "25152729",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25152729/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Alterations in resting functional connectivity due to recent motor task",
+        "pmid": "23583747",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23583747/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Altered cognition-related brain activity and interactions with acute pain in migraine.",
+        "pmid": "25610798",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25610798/",
+        "source": "neurosynth",
+        "year": 2015
+      },
+      {
+        "title": "Altered fronto-limbic activity in children and adolescents with familial high risk for schizophrenia.",
+        "pmid": "23482245",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23482245/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Altered Functional Connectivity Strength in Abstinent Chronic Cocaine Smokers Compared to Healthy Controls",
+        "pmid": "26005203",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26005203/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Altered Gray Matter Structural Covariance Networks in Early Stages of Alzheimer's Disease.",
+        "pmid": "25994962",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25994962/",
+        "source": "neurosynth",
+        "year": 2015
+      },
+      {
+        "title": "Altered monetary loss processing and reinforcement-based learning in individuals  with obesity.",
+        "pmid": "29285721",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29285721/",
+        "source": "neurosynth",
+        "year": 2017
+      },
+      {
+        "title": "Altered resting state cortico-striatal connectivity in mild to moderate stage Parkinson's disease.",
+        "pmid": "21206528",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21206528/",
+        "source": "neurosynth",
+        "year": 2010
+      },
+      {
+        "title": "Altered resting-state functional connectivity in emotion-processing brain\nregions in adults who were born very preterm",
+        "pmid": "27523311",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27523311/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Altered spontaneous brain activity in patients with hemifacial spasm: a resting-state functional MRI study.",
+        "pmid": "25603126",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25603126/",
+        "source": "neurosynth",
+        "year": 2015
+      },
+      {
+        "title": "Altered task-based and resting-state amygdala functional connectivity following real-time fMRI amygdala neurofeedback training in major depressive disorder.",
+        "pmid": "29270356",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29270356/",
+        "source": "neurosynth",
+        "year": 2018
+      },
+      {
+        "title": "Amygdala responses to averted vs direct gaze fear vary as a function of presentation speed.",
+        "pmid": "21666261",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21666261/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "An evaluation of the left-brain vs. right-brain hypothesis with resting state functional connectivity magnetic resonance imaging.",
+        "pmid": "23967180",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23967180/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Animated brain: a functional neuroimaging study on animacy experience.",
+        "pmid": "20570742",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20570742/",
+        "source": "neurosynth",
+        "year": 2010
+      },
+      {
+        "title": "Anterior Temporal Lobe Tracks the Formation of Prejudice.",
+        "pmid": "27800703",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27800703/",
+        "source": "neurosynth",
+        "year": 2017
+      },
+      {
+        "title": "Anticipation-related brain connectivity in bipolar and unipolar depression: a graph theory approach.",
+        "pmid": "27368345",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27368345/",
+        "source": "neurosynth",
+        "year": 2016
+      },
+      {
+        "title": "Approaches to local connectivity in autism using resting state functional connectivity MRI.",
+        "pmid": "24155702",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24155702/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Associations between neural correlates of visual stimulus processing and set-shifting in ill and recovered women with anorexia nervosa",
+        "pmid": "27518327",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27518327/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Atypical development of white matter microstructure in adolescents with autism spectrum disorders",
+        "pmid": "20074650",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20074650/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Atypical recruitment of medial prefrontal cortex in autism spectrum disorders: an fMRI study of two executive function tasks.",
+        "pmid": "18485420",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18485420/",
+        "source": "neurosynth",
+        "year": 2008
+      },
+      {
+        "title": "Atypical spatiotemporal signatures of working memory brain processes in autism",
+        "pmid": "26261885",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26261885/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Beyond revenge: neural and genetic bases of altruistic punishment.",
+        "pmid": "20673803",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20673803/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "BOLD correlates of EMG spectral density in cortical myoclonus: description of method and case report.",
+        "pmid": "16730460",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16730460/",
+        "source": "neurosynth",
+        "year": 2006
+      },
+      {
+        "title": "Brain activation and hypothalamic functional connectivity during human non-rapid  eye movement sleep: an EEG/fMRI study.",
+        "pmid": "16339798",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16339798/",
+        "source": "neurosynth",
+        "year": 2006
+      },
+      {
+        "title": "Brain Activation During Emotional Memory Processing Associated with Subsequent Course of Depression",
+        "pmid": "25857684",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25857684/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Brain activation predicts treatment improvement in patients with major depressive disorder",
+        "pmid": "21477817",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21477817/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Brain encoding of acupuncture sensation - coupling on-line rating with fMRI",
+        "pmid": "19500677",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19500677/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Brain networks of explicit and implicit learning.",
+        "pmid": "22952624",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22952624/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Brain structural and functional connectivity in Parkinson's disease with freezing of gait.",
+        "pmid": "26359798",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26359798/",
+        "source": "neurosynth",
+        "year": 2015
+      },
+      {
+        "title": "Capsaicin-induced thermal hyperalgesia and sensitization in the human trigeminal  nociceptive pathway: an fMRI study.",
+        "pmid": "17407825",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17407825/",
+        "source": "neurosynth",
+        "year": 2007
+      },
+      {
+        "title": "CASL fMRI of subcortico-cortical perfusion changes during memory-guided finger sequences.",
+        "pmid": "15734349",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15734349/",
+        "source": "neurosynth",
+        "year": 2005
+      },
+      {
+        "title": "Central representation of hyperalgesia from myofascial trigger point.",
+        "pmid": "17999939",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17999939/",
+        "source": "neurosynth",
+        "year": 2008
+      },
+      {
+        "title": "Central representation of visceral and cutaneous hypersensitivity in the irritable bowel syndrome.",
+        "pmid": "12749964",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12749964/",
+        "source": "neurosynth",
+        "year": 2003
+      },
+      {
+        "title": "Cerebral Activity Changes in Different Traditional Chinese Medicine Patterns of Psychogenic Erectile Dysfunction Patients",
+        "pmid": "26180534",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26180534/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Changes in brain activation induced by the training of hypothesis generation skills: an fMRI study.",
+        "pmid": "18848743",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18848743/",
+        "source": "neurosynth",
+        "year": 2009
+      },
+      {
+        "title": "Changes in fMRI activation in anterior hippocampus and motor cortex during memory retrieval after an intense exercise intervention.",
+        "pmid": "28119067",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28119067/",
+        "source": "neurosynth",
+        "year": 2017
+      },
+      {
+        "title": "Changes in functioning of mesolimbic incentive processing circuits during the premenstrual phase.",
+        "pmid": "20817665",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20817665/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "Choosing to make an effort: the role of striatum in signaling physical effort of  a chosen action.",
+        "pmid": "20463204",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20463204/",
+        "source": "neurosynth",
+        "year": 2010
+      },
+      {
+        "title": "Coding of level of ambiguity within neural systems mediating choice.",
+        "pmid": "24367286",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24367286/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Combined 18F-FDG-PET and diffusion tensor imaging in mesial temporal lobe epilepsy with hippocampal sclerosis",
+        "pmid": "27995064",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27995064/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Common and distinct neural targets of treatment: Changing brain function in substance addiction",
+        "pmid": "24140399",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24140399/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Common neural substrates support speech and non-speech vocal tract gestures.",
+        "pmid": "19327400",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19327400/",
+        "source": "neurosynth",
+        "year": 2009
+      },
+      {
+        "title": "Common regions of dorsal anterior cingulate and prefrontal-parietal cortices provide attentional control of distracters varying in emotionality and visibility.",
+        "pmid": "17889565",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17889565/",
+        "source": "neurosynth",
+        "year": 2007
+      },
+      {
+        "title": "Comparing segmentation by time and by motion in visual search: an FMRI investigation.",
+        "pmid": "20617891",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20617891/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "Comparison of brain activity between motor imagery and mental rotation of the hand tasks: a functional magnetic resonance imaging study.",
+        "pmid": "29368208",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29368208/",
+        "source": "neurosynth",
+        "year": 2018
+      },
+      {
+        "title": "Comparison of spatial working memory in children with prenatal alcohol exposure and those diagnosed with ADHD; A functional magnetic resonance imaging study",
+        "pmid": "22958510",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22958510/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Component Neural Systems for the Creation of Emotional Memories during Free Viewing of a Complex, Real-World Event",
+        "pmid": "20508750",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20508750/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Connectivity-based parcellation increases network detection sensitivity in resting state fMRI: An investigation into the cingulate cortex in autism.",
+        "pmid": "27114898",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27114898/",
+        "source": "neurosynth",
+        "year": 2016
+      },
+      {
+        "title": "Contextual exclusion processing: an fMRI study of rejection in a performance-related context.",
+        "pmid": "27319001",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27319001/",
+        "source": "neurosynth",
+        "year": 2017
+      },
+      {
+        "title": "Cooperative interactions between hippocampal and striatal systems support flexible navigation.",
+        "pmid": "22266411",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22266411/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Correct and erroneous picture naming responses in healthy subjects.",
+        "pmid": "19647038",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19647038/",
+        "source": "neurosynth",
+        "year": 2009
+      },
+      {
+        "title": "Correlations between social-emotional feelings and anterior insula activity are independent from visceral states but influenced by culture.",
+        "pmid": "25278862",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25278862/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "Cortical correlates of self-generation in verbal paired associate learning.",
+        "pmid": "22227457",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22227457/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Cortical representation of saccular vestibular stimulation: VEMPs in fMRI.",
+        "pmid": "17919936",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17919936/",
+        "source": "neurosynth",
+        "year": 2008
+      },
+      {
+        "title": "Cortical sources of the early components of the visual evoked potential.",
+        "pmid": "11835601",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11835601/",
+        "source": "neurosynth",
+        "year": 2002
+      },
+      {
+        "title": "Cortical thickness correlates of pain and temperature sensitivity.",
+        "pmid": "22516588",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22516588/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Cortical thickness, surface area, and folding alterations in male youths with conduct disorder and varying levels of callous\u2013unemotional traits",
+        "pmid": "26106549",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26106549/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Covarying alterations in Abeta deposition, glucose metabolism, and gray matter volume in cognitively normal elderly.",
+        "pmid": "22965806",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22965806/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "Cracking the language code: neural mechanisms underlying speech parsing.",
+        "pmid": "16855090",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16855090/",
+        "source": "neurosynth",
+        "year": 2006
+      },
+      {
+        "title": "Deriving meaning: Distinct neural mechanisms for metaphoric, literal, and non-meaningful sentences",
+        "pmid": "16165201",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16165201/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Detection of unexpected events during spatial navigation in humans: bottom-up attentional system and neural mechanisms.",
+        "pmid": "18279364",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18279364/",
+        "source": "neurosynth",
+        "year": 2008
+      },
+      {
+        "title": "Determining a role for ventromedial prefrontal cortex in encoding action-based value signals during reward-related decision making.",
+        "pmid": "18550593",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18550593/",
+        "source": "neurosynth",
+        "year": 2009
+      },
+      {
+        "title": "Development of the Intrinsic Language Network in Preschool Children from Ages 3 to 5 Years.",
+        "pmid": "27812160",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27812160/",
+        "source": "neurosynth",
+        "year": 2016
+      },
+      {
+        "title": "Differences in global and local level information processing in autism: an fMRI investigation.",
+        "pmid": "23768913",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23768913/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Different brain responses to electro-acupuncture and moxibustion treatment in patients with Crohn\u2019s disease",
+        "pmid": "27857211",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27857211/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Differential activation of the striatum for decision making and outcomes in a monetary task with gain and loss.",
+        "pmid": "19375695",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19375695/",
+        "source": "neurosynth",
+        "year": 2010
+      },
+      {
+        "title": "Differentiating neural systems mediating the acquisition vs. expression of goal-directed and habitual behavioral control.",
+        "pmid": "25892332",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25892332/",
+        "source": "neurosynth",
+        "year": 2015
+      },
+      {
+        "title": "Disentangling meaning in the brain: Left temporal involvement in agreement processing.",
+        "pmid": "27984788",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27984788/",
+        "source": "neurosynth",
+        "year": 2017
+      },
+      {
+        "title": "Disentangling the attention network test: behavioral, event related potentials, and neural source analyses",
+        "pmid": "25352800",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25352800/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Dissociable large-scale networks anchored in the right anterior insula subserve affective experience and attention.",
+        "pmid": "22361166",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22361166/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Dissociable neural substrates for agentic versus conceptual representations of self.",
+        "pmid": "19925182",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19925182/",
+        "source": "neurosynth",
+        "year": 2010
+      },
+      {
+        "title": "Dissociable relations between amygdala subregional networks and psychopathy trait dimensions in conduct\u2010disordered juvenile offenders",
+        "pmid": "27453465",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27453465/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Dissociable systems of working memory for rhythm and melody.",
+        "pmid": "21645625",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21645625/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "Dissociated repetition deficits in aphasia can reflect flexible interactions between left dorsal and ventral streams and gender-dimorphic architecture of the  right dorsal stream.",
+        "pmid": "24391569",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24391569/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Dissociating motivation from reward in human striatal activity.",
+        "pmid": "24345173",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24345173/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "Dissociating response conflict from numerical magnitude processing in the brain:  an event-related fMRI study.",
+        "pmid": "16731007",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16731007/",
+        "source": "neurosynth",
+        "year": 2006
+      },
+      {
+        "title": "Dissociation of a trait and a valence representation in the mPFC.",
+        "pmid": "23974949",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23974949/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Distraction-spanning sustained activity during delayed recognition of locations.",
+        "pmid": "16413797",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16413797/",
+        "source": "neurosynth",
+        "year": 2006
+      },
+      {
+        "title": "Dominance for vestibular cortical function in the non-dominant hemisphere.",
+        "pmid": "12902399",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12902399/",
+        "source": "neurosynth",
+        "year": 2003
+      },
+      {
+        "title": "Done that: short-term repetition related modulations of motor cortex activity as  a stable signature for overnight motor memory consolidation.",
+        "pmid": "24893741",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24893741/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "Dopamine depletion impairs frontostriatal functional connectivity during a set-shifting task.",
+        "pmid": "18385328",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18385328/",
+        "source": "neurosynth",
+        "year": 2008
+      },
+      {
+        "title": "Dopamine modulates episodic memory persistence in old age.",
+        "pmid": "23055489",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23055489/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Dynamic neural architecture for social knowledge retrieval.",
+        "pmid": "28289200",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28289200/",
+        "source": "neurosynth",
+        "year": 2017
+      },
+      {
+        "title": "Early binding of gaze, gesture, and emotion: neural time course and correlates.",
+        "pmid": "22457500",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22457500/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "EEG-BOLD correlations during (post-)adolescent brain maturation.",
+        "pmid": "21349336",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21349336/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "Effect of attention on cortical processing of sound motion: an EEG study.",
+        "pmid": "20965256",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20965256/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "Effect of median-nerve electrical stimulation on BOLD activity in acute ischemic  stroke patients.",
+        "pmid": "21741301",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21741301/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Effective amygdala-prefrontal connectivity predicts individual differences in successful emotion regulation.",
+        "pmid": "27998996",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27998996/",
+        "source": "neurosynth",
+        "year": 2017
+      },
+      {
+        "title": "Effective connectivity during successful and unsuccessful recollection in young and old adults.",
+        "pmid": "28733247",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28733247/",
+        "source": "neurosynth",
+        "year": 2017
+      },
+      {
+        "title": "Effects of alcohol on brain responses to social signals of threat in humans.",
+        "pmid": "21122818",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21122818/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "Effects of citalopram on worry and brain activation in patients with generalized  anxiety disorder.",
+        "pmid": "15246451",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15246451/",
+        "source": "neurosynth",
+        "year": 2004
+      },
+      {
+        "title": "Effects of direct social experience on trust decisions and neural reward circuitry.",
+        "pmid": "23087604",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23087604/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Effects of dopaminergic and serotonergic manipulation on emotional processing: a  pharmacological fMRI study.",
+        "pmid": "15978846",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15978846/",
+        "source": "neurosynth",
+        "year": 2005
+      },
+      {
+        "title": "Effects of spinal cord stimulation on the cortical somatosensory evoked potentials in failed back surgery syndrome patients.",
+        "pmid": "17452003",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17452003/",
+        "source": "neurosynth",
+        "year": 2007
+      },
+      {
+        "title": "Effects of valence and divided attention on cognitive reappraisal processes.",
+        "pmid": "24493837",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24493837/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "Elderly patients have an altered gut-brain axis regardless of the presence of cirrhosis",
+        "pmid": "27922089",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27922089/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Emotional and cognitive processing of narratives and individual appraisal styles: recruitment of cognitive control networks vs. modulation of deactivations.",
+        "pmid": "22936905",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22936905/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Empathic control through coordinated interaction of amygdala, theory of mind and  extended pain matrix brain regions.",
+        "pmid": "25913703",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25913703/",
+        "source": "neurosynth",
+        "year": 2015
+      },
+      {
+        "title": "Estradiol treatment altered anticholinergic-related brain activation during working memory in postmenopausal women.",
+        "pmid": "22266175",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22266175/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Event-related beamforming: A robust method for presurgical functional mapping using MEG",
+        "pmid": "17587643",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17587643/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Failure to engage spatial working memory contributes to age-related declines in visuomotor learning.",
+        "pmid": "20146609",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20146609/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "fMRI reveals neural activity overlap between adult and infant pain",
+        "pmid": "25895592",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25895592/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "fMRI Study of Social Anxiety during Social Ostracism with and without Emotional Support.",
+        "pmid": "26000902",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26000902/",
+        "source": "neurosynth",
+        "year": 2015
+      },
+      {
+        "title": "Four Functionally Distinct Regions in the Left Supramarginal Gyrus Support Word Processing",
+        "pmid": "27600852",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27600852/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Frequency and Chunking in Derived Words: A Parametric fMRI Study.",
+        "pmid": "28294712",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28294712/",
+        "source": "neurosynth",
+        "year": 2017
+      },
+      {
+        "title": "Fronto-striatal correlates of impaired implicit sequence learning in major depression: an fMRI study.",
+        "pmid": "20219248",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20219248/",
+        "source": "neurosynth",
+        "year": 2010
+      },
+      {
+        "title": "Frontoparietal networks involved in categorization and item working memory.",
+        "pmid": "25482265",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25482265/",
+        "source": "neurosynth",
+        "year": 2015
+      },
+      {
+        "title": "Frontotemporal network connectivity during memory encoding is increased with aging and disrupted by beta-amyloid.",
+        "pmid": "24259567",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24259567/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Functional abnormalities of the default network during self- and other-reflection in autism.",
+        "pmid": "19015108",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19015108/",
+        "source": "neurosynth",
+        "year": 2008
+      },
+      {
+        "title": "Functional activation during reading in relation to the sulci of the angular gyrus region.",
+        "pmid": "23773118",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23773118/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Functional and structural changes in the brain associated with the increase in muscle sympathetic nerve activity in obstructive sleep apnoea.",
+        "pmid": "25379440",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25379440/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "Functional dissociation in right inferior frontal cortex during performance of go/no-go task.",
+        "pmid": "18445602",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18445602/",
+        "source": "neurosynth",
+        "year": 2009
+      },
+      {
+        "title": "Functional magnetic resonance imaging response to experimental pain in drug-free  patients with schizophrenia.",
+        "pmid": "20609569",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20609569/",
+        "source": "neurosynth",
+        "year": 2010
+      },
+      {
+        "title": "Functional MRI approach to developmental methylmercury and polychlorinated biphenyl neurotoxicity",
+        "pmid": "21545807",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21545807/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Functional MRI of galvanic vestibular stimulation with alternating currents at different frequencies.",
+        "pmid": "15955481",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15955481/",
+        "source": "neurosynth",
+        "year": 2005
+      },
+      {
+        "title": "Functional MRI of sleep spindles and K-complexes.",
+        "pmid": "21775199",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21775199/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Functional network architecture of reading-related regions across development.",
+        "pmid": "23506969",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23506969/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Functional neuroimaging of self-referential encoding with age.",
+        "pmid": "19765600",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19765600/",
+        "source": "neurosynth",
+        "year": 2010
+      },
+      {
+        "title": "GABAergic neuroactive steroids and resting-state functional connectivity in postpartum depression: A preliminary study",
+        "pmid": "23499388",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23499388/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Glucose-induced inhibition of the appetitive brain response to visual food cues in polycystic ovary syndrome patients.",
+        "pmid": "24583185",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24583185/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "Gray and white matter volume abnormalities in generalized anxiety disorder by categorical and dimensional characterization",
+        "pmid": "26490569",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26490569/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Heart rate variability is associated with amygdala functional connectivity with MPFC across younger and older adults.",
+        "pmid": "27261160",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27261160/",
+        "source": "neurosynth",
+        "year": 2016
+      },
+      {
+        "title": "Hemispheric asymmetry in cognitive division of anterior cingulate cortex: A resting-state functional connectivity study",
+        "pmid": "19501172",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19501172/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Hemispheric asymmetry in human lateral prefrontal cortex during cognitive set shifting.",
+        "pmid": "12032364",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12032364/",
+        "source": "neurosynth",
+        "year": 2002
+      },
+      {
+        "title": "High frequency rTMS modulation of the sensorimotor networks: behavioral changes and fMRI correlates.",
+        "pmid": "18086536",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18086536/",
+        "source": "neurosynth",
+        "year": 2008
+      },
+      {
+        "title": "Hippocampus and retrosplenial cortex combine path integration signals for successful navigation.",
+        "pmid": "24305826",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24305826/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "How does the brain regulate negative bias to stigma?",
+        "pmid": "21896496",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21896496/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "How grossed out are you? The neural bases of emotion regulation from childhood to adolescence",
+        "pmid": "21686071",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21686071/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "How specific is specific phobia? Different neural response patterns in two subtypes of specific phobia.",
+        "pmid": "21316468",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21316468/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "How the brain predicts people's behavior in relation to rules and desires. Evidence of a medio-prefrontal dissociation.",
+        "pmid": "25820129",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25820129/",
+        "source": "neurosynth",
+        "year": 2015
+      },
+      {
+        "title": "Human fMRI reveals that delayed action re-recruits visual perception.",
+        "pmid": "24040007",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24040007/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Human neural systems underlying rigid and flexible forms of allocentric spatial representation.",
+        "pmid": "22786703",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22786703/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Identifying grey matter changes in schizotypy using partial least squares correlation.",
+        "pmid": "27208815",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27208815/",
+        "source": "neurosynth",
+        "year": 2016
+      },
+      {
+        "title": "Increased frequency of social interaction is associated with enjoyment enhancement and reward system activation",
+        "pmid": "27090501",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27090501/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Increased prefrontal activation during pain perception in major depression.",
+        "pmid": "17570347",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17570347/",
+        "source": "neurosynth",
+        "year": 2007
+      },
+      {
+        "title": "Increased resting state connectivity between ipsilesional motor cortex and contralesional premotor cortex after transcranial direct current stimulation with physical therapy",
+        "pmid": "26980052",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26980052/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Influence of microglial activation on neuronal function in Alzheimer's and Parkinson's disease dementia",
+        "pmid": "25239737",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25239737/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Influence of trait anxiety on inhibitory control in alcohol-dependent patients: Simultaneous acquisition of ERPs and BOLD responses",
+        "pmid": "17826793",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17826793/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Inhibitory behavioral control: A stochastic dynamic causal modeling study comparing cocaine dependent subjects and controls.",
+        "pmid": "26082893",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26082893/",
+        "source": "neurosynth",
+        "year": 2015
+      },
+      {
+        "title": "Investigation of the neural control of cough and cough suppression in humans using functional brain imaging.",
+        "pmid": "21414916",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21414916/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "Is a neutral expression also a neutral stimulus? A study with functional magnetic resonance.",
+        "pmid": "23727881",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23727881/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "It's Sad but I Like It: The Neural Dissociation Between Musical Emotions and Liking in Experts and Laypersons.",
+        "pmid": "26778996",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26778996/",
+        "source": "neurosynth",
+        "year": 2015
+      },
+      {
+        "title": "L-DOPA changes spontaneous low-frequency BOLD signal oscillations in Parkinson's  disease: a resting state fMRI study.",
+        "pmid": "22783172",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22783172/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Large-scale directional connections among multi resting-state neural networks in  human brain: a functional MRI and Bayesian network modeling study.",
+        "pmid": "21396456",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21396456/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "Lateral posterior parietal activity during source memory judgments of perceived and imagined events.",
+        "pmid": "24269856",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24269856/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "Learning to minimize efforts versus maximizing rewards: computational principles  and neural correlates.",
+        "pmid": "25411490",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25411490/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "Left and right occipital cortices differ in their response to spatial cueing.",
+        "pmid": "12595182",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12595182/",
+        "source": "neurosynth",
+        "year": 2003
+      },
+      {
+        "title": "Lesion location alters brain activation in chronically impaired stroke survivors.",
+        "pmid": "15006659",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15006659/",
+        "source": "neurosynth",
+        "year": 2004
+      },
+      {
+        "title": "Level of processing modulates the neural correlates of emotional memory formation.",
+        "pmid": "20350176",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20350176/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "Levodopa and the feedback process on set-shifting in Parkinson's disease.",
+        "pmid": "21438075",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21438075/",
+        "source": "neurosynth",
+        "year": 2012
+      },
+      {
+        "title": "Listening to talking faces: motor cortical activation during speech perception.",
+        "pmid": "15734345",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15734345/",
+        "source": "neurosynth",
+        "year": 2005
+      },
+      {
+        "title": "Longitudinal changes in brain structure following the first episode of psychosis",
+        "pmid": "21316203",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21316203/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Loss of imagery phenomenology with intact visuo-spatial task performance: a case  of 'blind imagination'.",
+        "pmid": "19733188",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19733188/",
+        "source": "neurosynth",
+        "year": 2010
+      },
+      {
+        "title": "Lower cognitive reserve in the aging human immunodeficiency virus-infected brain.",
+        "pmid": "23158761",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23158761/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Maintaining vs. enhancing motor sequence memories: Respective roles of striatal and hippocampal systems",
+        "pmid": "25542533",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25542533/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Mapping of Brain Activations to Rectal Balloon Distension Stimuli in Male Patients with Irritable Bowel Syndrome Using Functional Magnetic Resonance Imaging",
+        "pmid": "28192648",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28192648/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Maternal Neural Responses to Infant Cries and Faces: Relationships with Substance Use",
+        "pmid": "21720537",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21720537/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Memory encoding in Alzheimer's disease: an fMRI study of explicit and implicit memory.",
+        "pmid": "15705615",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15705615/",
+        "source": "neurosynth",
+        "year": 2005
+      },
+      {
+        "title": "Mental calculation impairment in Alzheimer's disease: a functional magnetic resonance imaging study.",
+        "pmid": "15016426",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15016426/",
+        "source": "neurosynth",
+        "year": 2004
+      },
+      {
+        "title": "Mentalizing in schizophrenia: A multivariate functional MRI study.",
+        "pmid": "27793657",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27793657/",
+        "source": "neurosynth",
+        "year": 2016
+      },
+      {
+        "title": "Methamphetamine dependent individuals show attenuated brain response to pleasant  interoceptive stimuli.",
+        "pmid": "23806873",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23806873/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Mindful attention to breath regulates emotions via increased amygdala-prefrontal  cortex connectivity.",
+        "pmid": "27033686",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27033686/",
+        "source": "neurosynth",
+        "year": 2016
+      },
+      {
+        "title": "Modafinil augments brain activation associated with reward anticipation in the nucleus accumbens.",
+        "pmid": "24682502",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24682502/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "Modular structure of functional networks in olfactory memory.",
+        "pmid": "24662576",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24662576/",
+        "source": "neurosynth",
+        "year": 2014
+      },
+      {
+        "title": "Modulation of resting brain cerebral blood flow by the GABA B agonist, baclofen:  a longitudinal perfusion fMRI study.",
+        "pmid": "21333466",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21333466/",
+        "source": "neurosynth",
+        "year": 2011
+      },
+      {
+        "title": "Modulations of the executive control network by stimulus onset asynchrony in a Stroop task",
+        "pmid": "23902451",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23902451/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Moral judgment modulation by disgust priming via altered fronto-temporal functional connectivity",
+        "pmid": "28883626",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28883626/",
+        "source": "neuroquery",
+        "year": null
+      },
+      {
+        "title": "Moral judgments recruit domain-general valuation mechanisms to integrate representations of probability and magnitude.",
+        "pmid": "20797542",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20797542/",
+        "source": "neurosynth",
+        "year": 2010
+      },
+      {
+        "title": "Motion class dependency in observers' motor areas revealed by functional magnetic resonance imaging.",
+        "pmid": "15703387",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15703387/",
+        "source": "neurosynth",
+        "year": 2005
+      },
+      {
+        "title": "Motor sequence learning-induced neural efficiency in functional brain connectivity.",
+        "pmid": "27845228",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27845228/",
+        "source": "neurosynth",
+        "year": 2017
+      },
+      {
+        "title": "MRI and fMRI analysis of oculomotor function.",
+        "pmid": "16221599",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16221599/",
+        "source": "neurosynth",
+        "year": 2006
+      },
+      {
+        "title": "Multivariate activation and connectivity patterns discriminate speech intelligibility in Wernicke's, Broca's, and Geschwind's areas.",
+        "pmid": "22693339",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22693339/",
+        "source": "neurosynth",
+        "year": 2013
+      },
+      {
+        "title": "Negative BOLD during tongue movement: a functional magnetic resonance imaging study.",
+        "pmid": "19781597",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19781597/",
+        "source": "neurosynth",
+        "year": 2009
+      },
+      {
+        "title": "Neural basis of emotional decision making in trait anxiety.",
+        "pmid": "24259585",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24259585/",
+        "source": "neurosynth",
+        "year": 2013
+      }
+    ],
+    "total": 374,
+    "generated": 1781036629585
   }
 }
